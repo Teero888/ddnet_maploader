@@ -1,2 +1,4 @@
+/build/
 *.o
 *.gcda
+compile_commands.json
