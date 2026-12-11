@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.15)
-project(ddnet_map_loader C)
+project(ddnet_map_loader
+  VERSION 0.1.0
+  LANGUAGES C)
+
+include(GNUInstallDirs)
+
 option(FETCH_ZLIB "Download zlib if no system zlib is found" ON)
 option(SHARED_LIB "Build ddnet_map_loader as a shared library" OFF)
 
@@ -47,11 +52,56 @@ set_target_properties(ddnet_map_loader PROPERTIES
     C_STANDARD 99
     C_STANDARD_REQUIRED ON
 )
+
+###################################################
+# install
+###################################################
+
 install(TARGETS ddnet_map_loader
-    LIBRARY DESTINATION lib
-    ARCHIVE DESTINATION lib
+  EXPORT   ddnet_map_loaderTargets
+  LIBRARY  DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  ARCHIVE  DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
-install(FILES ddnet_map_loader.h DESTINATION include)
+
+install(FILES ddnet_map_loader.h
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+
+###################################################
+# export / package config
+###################################################
+
+set(DDNET_MAP_LOADER_CMAKE_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/ddnet_map_loader)
+
+install(EXPORT ddnet_map_loaderTargets
+  FILE        ddnet_map_loaderTargets.cmake
+  NAMESPACE   ddnet_map_loader::
+  DESTINATION ${DDNET_MAP_LOADER_CMAKE_DIR}
+)
+
+include(CMakePackageConfigHelpers)
+
+configure_package_config_file(
+  ${CMAKE_CURRENT_SOURCE_DIR}/cmake/ddnet_map_loaderConfig.cmake.in
+  ${CMAKE_CURRENT_BINARY_DIR}/ddnet_map_loaderConfig.cmake
+  INSTALL_DESTINATION ${DDNET_MAP_LOADER_CMAKE_DIR}
+)
+
+write_basic_package_version_file(
+  ${CMAKE_CURRENT_BINARY_DIR}/ddnet_map_loaderConfigVersion.cmake
+  VERSION       ${PROJECT_VERSION}
+  COMPATIBILITY SameMajorVersion
+)
+
+install(FILES
+  ${CMAKE_CURRENT_BINARY_DIR}/ddnet_map_loaderConfig.cmake
+  ${CMAKE_CURRENT_BINARY_DIR}/ddnet_map_loaderConfigVersion.cmake
+  DESTINATION ${DDNET_MAP_LOADER_CMAKE_DIR}
+)
+
+###################################################
+# uninstall
+###################################################
 
 configure_file(cmake/cmake_uninstall.cmake.in cmake_uninstall.cmake IMMEDIATE @ONLY)
 
