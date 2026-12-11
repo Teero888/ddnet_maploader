@@ -38,7 +38,7 @@ Compile: `cc example.c -lddnet_map_loader -lz -std=c99`
 1. Add as a Git submodule:
 
    ```bash
-   git submodule add https://github.com/Teero888/ddnet_maploader_c99 external/ddnet_map_loader
+   git submodule add https://github.com/Teero888/ddnet_map_loader external/ddnet_map_loader
    git submodule update --init
    ```
 
